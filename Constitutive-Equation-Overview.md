@@ -24,5 +24,19 @@ The Cauchy stress tensor is according to [1] is given by:
 \right] \mathbf{I}
 ```
 
+# Corotational Stress for Incompressible Hyperelasticity in Abaqus/Explicit
+
+In Abaqus/Explicit, VUMAT subroutines require stresses to be expressed in the reference configuration. This is achieved by using the rotation tensor to convert the stress equation to its **corotational form** [4]:
+
+```math
+\sigma_{co} = R^T \sigma R
+```
+
+## Tensor definitions
+```math
+B = F F^{\mathrm{T}} = R U^2 R^{\mathrm{T}}, \quad \quad \bar{B} = J^{-2/3} B, \quad \quad \bar{U} = J^{-1/3} U
+```
+
+
 ### 📖 References
 Nonlinear Solid Mechanics: A Continuum Approach for Engineering by Gerhard A. Holzapfel
