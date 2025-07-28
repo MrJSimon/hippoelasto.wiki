@@ -58,3 +58,27 @@ Inserting the definition of $\bar{B}^{★}$ into the corotational term finally g
 ```math
 \boldsymbol{\sigma}_{\mathrm{co}} = \frac{2}{J} \left[  \frac{\partial W}{\partial \bar{I}_1} + \bar{I}_1 \frac{\partial W}{\partial \bar{I}_2} \right] \bar{B}^{★} - \frac{2}{J}\frac{\partial W}{\partial \bar{I}_2}\left(\bar{B}^{★}\right)^2 + \left[\frac{\partial W}{\partial J} - \frac{2\bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - \frac{4\bar{I}_2}{3J} \frac{\partial W}{\partial \bar{I}_2}\right]\mathbf{I}
 ```
+
+### 📚 Nomenclature
+
+| Symbol                                      | Description                                                                 |
+|---------------------------------------------|-----------------------------------------------------------------------------|
+| $\boldsymbol{\sigma}$                      | Cauchy stress tensor                                                        |
+| $\boldsymbol{\sigma}_{\mathrm{co}}$        | Corotational Cauchy stress tensor                                           |
+| $\mathbf{F}$                                | Deformation gradient                                                        |
+| $J$                                         | Determinant of $\mathbf{F}$; represents volume change                       |
+| $\mathbf{R}$                                | Rotation tensor (from polar decomposition $\mathbf{F} = \mathbf{R}\mathbf{U}$) |
+| $\mathbf{U}$                                | Right stretch tensor (symmetric, positive-definite)                         |
+| $\bar{\mathbf{U}}$                          | Modified (isochoric) right stretch tensor, $\bar{\mathbf{U}} = J^{-1/3} \mathbf{U}$ |
+| $\mathbf{B}$                                | Left Cauchy–Green tensor, $\mathbf{B} = \mathbf{F} \mathbf{F}^{\mathrm{T}}$ |
+| $\bar{\mathbf{B}}$                          | Modified left Cauchy–Green tensor, $\bar{\mathbf{B}} = J^{-2/3} \mathbf{B}$ |
+| $\mathbf{B}^{\star}$                        | Rotated left Cauchy–Green tensor, $\mathbf{B}^{\star} = \mathbf{R}^{\mathrm{T}} \mathbf{B} \mathbf{R}$ |
+| $\bar{\mathbf{B}}^{\star}$                  | Modified rotated left Cauchy–Green tensor, $\bar{\mathbf{B}}^{\star} = J^{-2/3} \mathbf{B}^{\star}$ |
+| $\bar{I}_1$                                 | First modified strain invariant                                             |
+| $\bar{I}_2$                                 | Second modified strain invariant                                            |
+| $W$                                         | Strain energy density function                                              |
+| $\frac{\partial W}{\partial \bar{I}_1}$     | Partial derivative of $W$ with respect to $\bar{I}_1$                       |
+| $\frac{\partial W}{\partial \bar{I}_2}$     | Partial derivative of $W$ with respect to $\bar{I}_2$                       |
+| $\frac{\partial W}{\partial J}$             | Partial derivative of $W$ with respect to $J$                               |
+| $\mathbf{I}$                                | Identity tensor                                                             |
+
