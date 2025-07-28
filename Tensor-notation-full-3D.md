@@ -81,7 +81,7 @@ J =
 \bar{\mathrm{B}}_\mathrm{11}^{\star} \ \bar{\mathrm{B}}_\mathrm{11}^{\star} +
 \bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{21}^{\star} +
 \bar{\mathrm{B}}_\mathrm{13}^{\star} \ \bar{\mathrm{B}}_\mathrm{31}^{\star}
-\right)
+\right) +
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
 \frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
@@ -93,7 +93,7 @@ J =
 \bar{\mathrm{B}}_\mathrm{21}^{\star} \ \bar{\mathrm{B}}_\mathrm{12}^{\star} +
 \bar{\mathrm{B}}_\mathrm{22}^{\star} \ \bar{\mathrm{B}}_\mathrm{22}^{\star} +
 \bar{\mathrm{B}}_\mathrm{23}^{\star} \ \bar{\mathrm{B}}_\mathrm{32}^{\star}
-\right)
+\right) +
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
 \frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
@@ -105,7 +105,7 @@ J =
 \bar{\mathrm{B}}_\mathrm{31}^{\star} \ \bar{\mathrm{B}}_\mathrm{13}^{\star} +
 \bar{\mathrm{B}}_\mathrm{32}^{\star} \ \bar{\mathrm{B}}_\mathrm{23}^{\star} +
 \bar{\mathrm{B}}_\mathrm{33}^{\star} \ \bar{\mathrm{B}}_\mathrm{33}^{\star}
-\right)
+\right) +
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
 \frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
