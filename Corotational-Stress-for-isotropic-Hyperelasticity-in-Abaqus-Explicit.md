@@ -1,4 +1,4 @@
-In Abaqus/Explicit, VUMAT subroutines require stresses to be expressed in the reference configuration. This is achieved by using the rotation tensor to convert the stress equation to its **corotational form**:
+In Abaqus/Explicit, VUMAT subroutines require stresses to be expressed in the reference configuration. This is achieved by using the rotation tensor to convert the stress equation to its **corotational form**
 
 ```math
 \sigma_{\mathrm{co}} = R^T \sigma R
@@ -54,7 +54,7 @@ Equivalent to the modified rotated Gauchy-Green tensor
 \bar{B}^{★} = J^{-2/3} B^{★} = \bar{U}^2
 ```
 
-Inserting the definition of $\bar{B}^{★}$ into the corotational term finally gives:
+Inserting the definition of $\bar{B}^{★}$ into the corotational term finally gives
 ```math
 \boldsymbol{\sigma}_{\mathrm{co}} = \frac{2}{J} \left[  \frac{\partial W}{\partial \bar{I}_1} + \bar{I}_1 \frac{\partial W}{\partial \bar{I}_2} \right] \bar{B}^{★} - \frac{2}{J}\frac{\partial W}{\partial \bar{I}_2}\left(\bar{B}^{★}\right)^2 + \left[\frac{\partial W}{\partial J} - \frac{2\bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - \frac{4\bar{I}_2}{3J} \frac{\partial W}{\partial \bar{I}_2}\right]\mathbf{I}
 ```
