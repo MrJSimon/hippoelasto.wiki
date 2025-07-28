@@ -1,0 +1,1 @@
+Assume for each iteration provides that the right stretch tensor U has been provided. The fully written components required for implementation are therefore
