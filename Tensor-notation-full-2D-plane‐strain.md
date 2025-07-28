@@ -1,5 +1,11 @@
-Assume for each iteration provides that the right stretch tensor U has been provided. The fully written components required for implementation are therefore
+For a 2D plane-strain configuration it follows
 
+1. $\epsilon_{33} = 0$ (no strain in the thickness direction)
+2. $\epsilon_{13} = \epsilon_{31} = \epsilon_{23} = \epsilon_{32} = 0$ (no shear-strain)
+3. $U_{13} = U_{31} = U_{23} = U_{32} = 0$ (no shear-stretches)
+4. $U_{33} \neq 0$ (allows for out of plane stress)
+
+All components involving index 3 in strain rate or displacement gradients are zero except $U_{33}$. Assume for each iteration provides that the right stretch tensor U has been provided. The fully written components required for implementation are therefore
 
 ```math
 \mathrm{B}_{\mathrm{ij}}^{\star} = \sum_{\mathrm{k}=1}^{3} \mathrm{U}_\mathrm{ik} \mathrm{U}_\mathrm{jk}  = 
@@ -8,22 +14,16 @@ Assume for each iteration provides that the right stretch tensor U has been prov
 \mathrm{U}_{\mathrm{i3}} \mathrm{U}_{\mathrm{j3}}
 ```
 ```math
-\mathrm{B}^{\star}_{11} = \mathrm{U}_{11}  \mathrm{U}_{11} + \mathrm{U}_{12} \mathrm{U}_{12} + \mathrm{U}_{13} \mathrm{U}_{13} 
+\mathrm{B}^{\star}_{11} = \mathrm{U}_{11}  \mathrm{U}_{11} + \mathrm{U}_{12} \mathrm{U}_{12}
 ```
 ```math
-\mathrm{B}^{\star}_{22} = \mathrm{U}_{21}  \mathrm{U}_{21} + \mathrm{U}_{22} \mathrm{U}_{22} + \mathrm{U}_{23} \mathrm{U}_{23} 
+\mathrm{B}^{\star}_{22} = \mathrm{U}_{21}  \mathrm{U}_{21} + \mathrm{U}_{22} \mathrm{U}_{22} 
 ```
 ```math
-\mathrm{B}^{\star}_{33} = \mathrm{U}_{31}  \mathrm{U}_{31} + \mathrm{U}_{32} \mathrm{U}_{32} + \mathrm{U}_{33} \mathrm{U}_{33} 
+\mathrm{B}^{\star}_{33} = \mathrm{U}_{33} \mathrm{U}_{33} 
 ```
 ```math
-\mathrm{B}^{\star}_{12} = \mathrm{U}_{11}  \mathrm{U}_{21} + \mathrm{U}_{12} \mathrm{U}_{22} + \mathrm{U}_{13} \mathrm{U}_{23} 
-```
-```math
-\mathrm{B}^{\star}_{13} = \mathrm{U}_{11}  \mathrm{U}_{31} + \mathrm{U}_{12} \mathrm{U}_{32} + \mathrm{U}_{13} \mathrm{U}_{33} 
-```
-```math
-\mathrm{B}^{\star}_{23} = \mathrm{U}_{21}  \mathrm{U}_{31} + \mathrm{U}_{22} \mathrm{U}_{32} + \mathrm{U}_{23} \mathrm{U}_{33} 
+\mathrm{B}^{\star}_{12} = \mathrm{U}_{11}  \mathrm{U}_{21} + \mathrm{U}_{12} \mathrm{U}_{22}
 ```
 
 ```math
@@ -32,10 +32,7 @@ J = \mathrm{det}\mathrm{U}  =
 ```
 
 ```math
-J = 
-\mathrm{U}_{11} \left(\mathrm{U}_{22} \mathrm{U}_{33} - \mathrm{U}_{23} \mathrm{U}_{23}\right) + 
-\mathrm{U}_{12} \left(\mathrm{U}_{23} \mathrm{U}_{31} - \mathrm{U}_{33} \mathrm{U}_{12}\right) + 
-\mathrm{U}_{31} \left(\mathrm{U}_{12} \mathrm{U}_{12} - \mathrm{U}_{22} \mathrm{U}_{31}\right)
+J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \mathrm{U}_{12}\right)
 ```
 
 ```math
@@ -52,12 +49,6 @@ J =
 ```
 ```math
 \bar{\mathrm{B}}_\mathrm{12}^{\star} = J^{-2/3} \mathrm{B}_\mathrm{12}^{\star}
-```
-```math
-\bar{\mathrm{B}}_\mathrm{13}^{\star} = J^{-2/3} \mathrm{B}_\mathrm{13}^{\star}
-```
-```math
-\bar{\mathrm{B}}_\mathrm{23}^{\star} = J^{-2/3} \mathrm{B}_\mathrm{23}^{\star}
 ```
 
 ```math
@@ -80,8 +71,7 @@ J =
 \frac{2}{J} \frac{\partial W}{\partial\bar{I}_2}
 \left(
 \bar{\mathrm{B}}_\mathrm{11}^{\star} \ \bar{\mathrm{B}}_\mathrm{11}^{\star} +
-\bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{21}^{\star} +
-\bar{\mathrm{B}}_\mathrm{13}^{\star} \ \bar{\mathrm{B}}_\mathrm{31}^{\star}
+\bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{21}^{\star}
 \right)
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
@@ -92,19 +82,16 @@ J =
 \frac{2}{J} \frac{\partial W}{\partial\bar{I}_2}
 \left(
 \bar{\mathrm{B}}_\mathrm{21}^{\star} \ \bar{\mathrm{B}}_\mathrm{12}^{\star} +
-\bar{\mathrm{B}}_\mathrm{22}^{\star} \ \bar{\mathrm{B}}_\mathrm{22}^{\star} +
-\bar{\mathrm{B}}_\mathrm{23}^{\star} \ \bar{\mathrm{B}}_\mathrm{32}^{\star}
+\bar{\mathrm{B}}_\mathrm{22}^{\star} \ \bar{\mathrm{B}}_\mathrm{22}^{\star}
 \right)
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
 \frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
 ```
 ```math
-\sigma_\mathrm{33}^\mathrm{co} = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{33}^{\star} - 
+\sigma_\mathrm{33}^\mathrm{co} = 0 = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{33}^{\star} - 
 \frac{2}{J} \frac{\partial W}{\partial\bar{I}_2}
 \left(
-\bar{\mathrm{B}}_\mathrm{31}^{\star} \ \bar{\mathrm{B}}_\mathrm{13}^{\star} +
-\bar{\mathrm{B}}_\mathrm{32}^{\star} \ \bar{\mathrm{B}}_\mathrm{23}^{\star} +
 \bar{\mathrm{B}}_\mathrm{33}^{\star} \ \bar{\mathrm{B}}_\mathrm{33}^{\star}
 \right)
 \left[ \frac{\partial W}{\partial J}  - 
@@ -116,25 +103,6 @@ J =
 \frac{2}{J} \frac{\partial W}{\partial\bar{I}_2}
 \left(
 \bar{\mathrm{B}}_\mathrm{11}^{\star} \ \bar{\mathrm{B}}_\mathrm{12}^{\star} +
-\bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{22}^{\star} +
-\bar{\mathrm{B}}_\mathrm{13}^{\star} \ \bar{\mathrm{B}}_\mathrm{32}^{\star}
-\right)
-```
-```math
-\sigma_\mathrm{13}^\mathrm{co} = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{13}^{\star} - 
-\frac{2}{J} \frac{\partial W}{\partial\bar{I}_2}
-\left(
-\bar{\mathrm{B}}_\mathrm{11}^{\star} \ \bar{\mathrm{B}}_\mathrm{13}^{\star} +
-\bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{23}^{\star} +
-\bar{\mathrm{B}}_\mathrm{13}^{\star} \ \bar{\mathrm{B}}_\mathrm{33}^{\star}
-\right)
-```
-```math
-\sigma_\mathrm{23}^\mathrm{co} = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{23}^{\star} - 
-\frac{2}{J} \frac{\partial W}{\partial\bar{I}_2}
-\left(
-\bar{\mathrm{B}}_\mathrm{21}^{\star} \ \bar{\mathrm{B}}_\mathrm{13}^{\star} +
-\bar{\mathrm{B}}_\mathrm{22}^{\star} \ \bar{\mathrm{B}}_\mathrm{23}^{\star} +
-\bar{\mathrm{B}}_\mathrm{23}^{\star} \ \bar{\mathrm{B}}_\mathrm{33}^{\star}
+\bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{22}^{\star}
 \right)
 ```
