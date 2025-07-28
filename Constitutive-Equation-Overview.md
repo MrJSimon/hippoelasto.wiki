@@ -21,7 +21,7 @@ The Cauchy stress tensor is according to [1] is given by:
 - \frac{4\bar{I}_2}{3J} \frac{\partial W}{\partial \bar{I}_2}\right]\mathbf{I}
 }_{\text{volumetric part}}
 ```
-
+### 📚 Nomenclature
 | Symbol                                     | Description                                                              |
 |--------------------------------------------|--------------------------------------------------------------------------|
 | $\boldsymbol{\sigma}$                      | Cauchy stress tensor                                                     |
