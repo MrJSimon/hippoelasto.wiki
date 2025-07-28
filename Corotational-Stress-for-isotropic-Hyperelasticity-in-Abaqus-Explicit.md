@@ -1,4 +1,4 @@
-In Abaqus/Explicit, VUMAT subroutines require stresses to be expressed in the reference configuration. This is achieved by using the rotation tensor to convert the stress equation to its **corotational form** [4]:
+In Abaqus/Explicit, VUMAT subroutines require stresses to be expressed in the reference configuration. This is achieved by using the rotation tensor to convert the stress equation to its **corotational form**:
 
 ```math
 \sigma_{\mathrm{co}} = R^T \sigma R
@@ -82,3 +82,7 @@ Inserting the definition of $\bar{B}^{★}$ into the corotational term finally g
 | $\frac{\partial W}{\partial J}$             | Partial derivative of $W$ with respect to $J$                               |
 | $\mathbf{I}$                                | Identity tensor                                                             |
 
+## 📖 References
+Nonlinear Solid Mechanics: A Continuum Approach for Engineering by Gerhard A. Holzapfel
+
+A Constitutive Model for Both Low and High Strain Non-Linearities in Highly Filled Elastomers and Implementation with User-Defined Material Subroutines in Abaqus by HOHENBERGER et. al. 
