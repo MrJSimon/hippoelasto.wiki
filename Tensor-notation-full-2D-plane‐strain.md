@@ -89,7 +89,7 @@ J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \math
 \frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
 ```
 ```math
-\sigma_\mathrm{33}^\mathrm{co} = 0 = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{33}^{\star} - 
+\sigma_\mathrm{33}^\mathrm{co} = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{33}^{\star} - 
 \frac{2}{J} \frac{\partial W}{\partial\bar{I}_2}
 \left(
 \bar{\mathrm{B}}_\mathrm{33}^{\star} \ \bar{\mathrm{B}}_\mathrm{33}^{\star}
