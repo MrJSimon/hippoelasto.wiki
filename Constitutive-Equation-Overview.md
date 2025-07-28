@@ -35,5 +35,5 @@ The Cauchy stress tensor is according to [1] is given by:
 | $\frac{\partial W}{\partial \bar{I}_2}$    | Partial derivative of $W$  with respect to $\bar{I}_2$                   |
 | $\frac{\partial W}{\partial J}$            | Partial derivative of $W$ with respect to $J$                            |
 
-### 📖 References
+## 📖 References
 Nonlinear Solid Mechanics: A Continuum Approach for Engineering by Gerhard A. Holzapfel
