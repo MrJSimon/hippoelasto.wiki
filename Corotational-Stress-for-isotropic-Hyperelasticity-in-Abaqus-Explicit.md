@@ -1,5 +1,3 @@
-## Corotational Stress for isotropic Hyperelasticity in Abaqus/Explicit
-
 In Abaqus/Explicit, VUMAT subroutines require stresses to be expressed in the reference configuration. This is achieved by using the rotation tensor to convert the stress equation to its **corotational form** [4]:
 
 ```math
