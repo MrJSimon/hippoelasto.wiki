@@ -1,4 +1,4 @@
-For a 2D plane-strain, no strain in the thickness direction, configuration it follows
+For a 2D plane strain, no strain in the thickness direction, configuration it follows
 
 1. $\epsilon_{33} = 0$ 
 2. $\epsilon_{13} = \epsilon_{31} = \epsilon_{23} = \epsilon_{32} = 0$
