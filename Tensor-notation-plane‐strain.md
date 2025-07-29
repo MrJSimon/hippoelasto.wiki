@@ -68,7 +68,7 @@ J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \math
 \frac{2}{J} \frac{\partial W}{\partial\bar{I}_2} \sum_{\mathrm{k}=1}^3 \bar{\mathrm{B}}_\mathrm{ik}^{\star} \bar{\mathrm{B}}_\mathrm{kj}^{\star} +
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
-\frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right] \delta_\mathrm{ij}
+\frac{4 \bar{I}_2}{3J}\frac{\partial W}{\partial \bar{I}_2}\right] \delta_\mathrm{ij}
 ```
 
 ```math
@@ -80,7 +80,7 @@ J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \math
 \right) +
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
-\frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
+\frac{4 \bar{I}_2}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
 ```
 ```math
 \sigma_\mathrm{22}^\mathrm{co} = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{22}^{\star} - 
@@ -91,7 +91,7 @@ J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \math
 \right) +
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
-\frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
+\frac{4 \bar{I}_2}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
 ```
 ```math
 \sigma_\mathrm{33}^\mathrm{co} = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{33}^{\star} - 
@@ -101,7 +101,7 @@ J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \math
 \right) +
 \left[ \frac{\partial W}{\partial J}  - 
 \frac{2 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_1} - 
-\frac{4 \bar{I}_1}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
+\frac{4 \bar{I}_2}{3J}\frac{\partial W}{\partial \bar{I}_2}\right]
 ```
 ```math
 \sigma_\mathrm{12}^\mathrm{co} = \frac{2}{J}\left[\frac{\partial W}{\partial\bar{I}_1} + \frac{\partial W}{\partial\bar{I}_2} \bar{I}_1 \right] \bar{\mathrm{B}}_\mathrm{12}^{\star} - 
