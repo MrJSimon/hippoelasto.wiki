@@ -56,11 +56,11 @@ J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \math
 \bar{I}_1 = \bar{\mathrm{B}}_\mathrm{11}^{\star} + \bar{\mathrm{B}}_\mathrm{22}^{\star} + \bar{\mathrm{B}}_\mathrm{33}^{\star}
 ```
 ```math
-\bar{I}_2 = \left(\bar{\mathrm{B}}_\mathrm{11}^{\star} + \bar{\mathrm{B}}_\mathrm{22}^{\star} + \bar{\mathrm{B}}_\mathrm{33}^{\star}\right)^2 - 
+\bar{I}_2 = \frac{1}{2}\left\{\left(\bar{\mathrm{B}}_\mathrm{11}^{\star} + \bar{\mathrm{B}}_\mathrm{22}^{\star} + \bar{\mathrm{B}}_\mathrm{33}^{\star}\right)^2 - 
 \left(
 \bar{\mathrm{B}}_\mathrm{11}^{\star2} + \bar{\mathrm{B}}_\mathrm{22}^{\star2} + \bar{\mathrm{B}}_\mathrm{33}^{\star2} +
 + 2\bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{21}^{\star}
-\right)
+\right)\right\}
 ```
 
 ```math
