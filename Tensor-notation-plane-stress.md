@@ -1,4 +1,4 @@
-For a 2D plane-stress configuration, no stress in the thickness direction, it follows
+For a 2D plane stress configuration, no stress in the thickness direction, it follows
 
 1. $\sigma_{33} = 0$
 3. $\sigma_{13} = \sigma_{31} = \sigma_{23} = \sigma_{32} = 0$ 
