@@ -1,9 +1,10 @@
-For a 2D plane-strain configuration it follows
+For a 2D plane-strain, no strain in the thickness direction, configuration it follows
 
-1. $\epsilon_{33} = 0$ (no strain in the thickness direction)
-2. $\epsilon_{13} = \epsilon_{31} = \epsilon_{23} = \epsilon_{32} = 0$ (no shear-strain)
-3. $U_{13} = U_{31} = U_{23} = U_{32} = 0$ (no shear-stretches)
-4. $U_{33} \neq 0$ (allows for out of plane stress)
+1. $\epsilon_{33} = 0$ 
+2. $\epsilon_{13} = \epsilon_{31} = \epsilon_{23} = \epsilon_{32} = 0$
+3. $\sigma_{13} = \sigma_{31} = \sigma_{23} = \sigma_{32} = 0$
+4. $U_{13} = U_{31} = U_{23} = U_{32} = 0$
+5. $U_{33} \neq 0$ (allows for out of plane stress)
 
 All components involving index 3 in strain rate or displacement gradients are zero except $U_{33}$. Assume for each iteration provides that the right stretch tensor U has been provided. The fully written components required for implementation are therefore
 
@@ -55,7 +56,11 @@ J = \mathrm{U}_{33}\left(\mathrm{U}_{11} \mathrm{U}_{22} - \mathrm{U}_{12} \math
 \bar{I}_1 = \bar{\mathrm{B}}_\mathrm{11}^{\star} + \bar{\mathrm{B}}_\mathrm{22}^{\star} + \bar{\mathrm{B}}_\mathrm{33}^{\star}
 ```
 ```math
-\bar{I}_2 = \left(\bar{\mathrm{B}}_\mathrm{11}^{\star} + \bar{\mathrm{B}}_\mathrm{22}^{\star} + \bar{\mathrm{B}}_\mathrm{33}^{\star}\right)^2 + \left(\bar{\mathrm{B}}_\mathrm{11}^{\star2} + \bar{\mathrm{B}}_\mathrm{22}^{\star2} + \bar{\mathrm{B}}_\mathrm{33}^{\star2}\right)
+\bar{I}_2 = \left(\bar{\mathrm{B}}_\mathrm{11}^{\star} + \bar{\mathrm{B}}_\mathrm{22}^{\star} + \bar{\mathrm{B}}_\mathrm{33}^{\star}\right)^2 + 
+\left(
+\bar{\mathrm{B}}_\mathrm{11}^{\star2} + \bar{\mathrm{B}}_\mathrm{22}^{\star2} + \bar{\mathrm{B}}_\mathrm{33}^{\star2} +
++ 2\bar{\mathrm{B}}_\mathrm{12}^{\star} \ \bar{\mathrm{B}}_\mathrm{21}^{\star}
+\right)
 ```
 
 ```math
